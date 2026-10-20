@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  eclipse-geolier-tidal:
+    build: .
+    container_name: eclipse-geolier-tidal
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - HOST=0.0.0.0
+      - NODE_ENV=production
