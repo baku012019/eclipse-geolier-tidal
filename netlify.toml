@@ -1,0 +1,55 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/manifest.json"
+  to = "/.netlify/functions/api/manifest.json"
+  status = 200
+
+[[redirects]]
+  from = "/search"
+  to = "/.netlify/functions/api/search"
+  status = 200
+
+[[redirects]]
+  from = "/stream/*"
+  to = "/.netlify/functions/api/stream/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/album/*"
+  to = "/.netlify/functions/api/album/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/artist/*"
+  to = "/.netlify/functions/api/artist/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/resolve-isrc"
+  to = "/.netlify/functions/api/resolve-isrc"
+  status = 200
+
+[[redirects]]
+  from = "/resolve"
+  to = "/.netlify/functions/api/resolve"
+  status = 200
+
+[[redirects]]
+  from = "/health"
+  to = "/.netlify/functions/api/health"
+  status = 200
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Methods = "GET, HEAD, OPTIONS"
+    Access-Control-Allow-Headers = "*"

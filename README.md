@@ -67,7 +67,23 @@ The server binds to `0.0.0.0:3000` so it is accessible on your local Wi-Fi netwo
 
 ## ☁️ Cloud Deployments (Access Anywhere)
 
-### Option A: Cloudflare Workers (Recommended - Free & 24/7)
+### Option A: Netlify (Recommended - Free & 24/7)
+
+Deploy directly to Netlify using serverless functions:
+
+1. **Push this repo to GitHub** (see instructions below).
+2. Go to **[app.netlify.com](https://app.netlify.com)** and log in.
+3. Click **Add new site** > **Import an existing project** > **GitHub**.
+4. Select your `eclipse-geolier-tidal` repository.
+5. Netlify will auto-detect `netlify.toml` and configure everything automatically. Click **Deploy**.
+6. Copy your site URL (e.g., `https://your-site.netlify.app/manifest.json`) and paste it into Eclipse Music!
+
+*Or deploy from the command line using Netlify CLI:*
+```bash
+npx netlify deploy --prod
+```
+
+### Option B: Cloudflare Workers
 
 Deploy directly to Cloudflare's global edge network:
 

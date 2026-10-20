@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geolier Tidal Addon for Eclipse Music</title>
+  <style>
+    :root {
+      --bg: #0c0d12;
+      --card: #151821;
+      --border: #242938;
+      --primary: #38bdf8;
+      --accent: #818cf8;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --code-bg: #090a0f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3rem 1.5rem;
+    }
+    .container {
+      max-width: 760px;
+      width: 100%;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.75rem;
+    }
+    p.lead {
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      line-height: 1.6;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+    }
+    .card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .feature-item {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .feature-item h3 {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+    .feature-item p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .url-box {
+      display: flex;
+      gap: 0.5rem;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.75rem 1rem;
+      align-items: center;
+      margin: 1rem 0;
+    }
+    .url-box code {
+      flex: 1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--primary);
+      font-size: 0.95rem;
+      word-break: break-all;
+    }
+    button.copy-btn {
+      background: var(--primary);
+      color: #0b1120;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 0.35rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    button.copy-btn:hover {
+      background: #7dd3fc;
+    }
+    ol, ul {
+      padding-left: 1.5rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    li { margin-bottom: 0.5rem; }
+    strong { color: var(--text); }
+    .note-box {
+      background: rgba(245, 158, 11, 0.1);
+      border-left: 4px solid #f59e0b;
+      padding: 1rem;
+      border-radius: 0.35rem;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+      color: #fbbf24;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Eclipse Music Addon</div>
+      <h1>Geolier Tidal</h1>
+      <p class="lead">Hi-Res Lossless (up to 24-bit / 192kHz) & Dolby Atmos Spatial Audio streaming for Eclipse Music.</p>
+    </header>
+
+    <div class="card">
+      <h2>⚡ Add to Eclipse Music</h2>
+      <p style="color: var(--text-muted); margin-bottom: 0.5rem;">Copy your deployed addon URL and paste it into <strong>Eclipse Music</strong> &gt; <strong>Settings</strong> &gt; <strong>Addons</strong> &gt; <strong>Add Addon</strong>:</p>
+      <div class="url-box">
+        <code id="addon-url">https://YOUR-SITE.netlify.app/manifest.json</code>
+        <button class="copy-btn" onclick="copyUrl()">Copy URL</button>
+      </div>
+      <p id="copy-msg" style="font-size: 0.85rem; color: #4ade80; display: none;">Copied to clipboard!</p>
+    </div>
+
+    <div class="card">
+      <h2>✨ Key Features</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <h3>🎼 24-bit Hi-Res</h3>
+          <p>Streams up to 192kHz / 24-bit Studio Master FLAC audio directly via Tidal manifests.</p>
+        </div>
+        <div class="feature-item">
+          <h3>🎧 Dolby Atmos</h3>
+          <p>Native spatial audio streaming support with automatic EAC3_JOC detection.</p>
+        </div>
+        <div class="feature-item">
+          <h3>🍎 Apple Music Metadata</h3>
+          <p>Enriches all tracks with 1000x1000 artwork, ISRC codes, and clean album tags.</p>
+        </div>
+        <div class="feature-item">
+          <h3>⚡ Instant ISRC Match</h3>
+          <p>Powers Eclipse's Home, Radio, Discover, Daily Mix, and Autoplay playlists.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🚀 Backend Deployment Notice</h2>
+      <div class="note-box">
+        <strong>Important:</strong> Eclipse Music addons require a dynamic backend server to process live searches (<code>/search?q=...</code>) and stream requests (<code>/stream/:id</code>). Static GitHub Pages cannot run Node.js backend logic.
+      </div>
+      <p style="color: var(--text-muted); margin-bottom: 1rem;">Deploy this repository 100% free with 1 click to:</p>
+      <ul>
+        <li><strong>Netlify (Recommended):</strong> Connect your GitHub repo on <a href="https://netlify.com" style="color: var(--primary);">netlify.com</a> &mdash; auto-deploys via Netlify Functions in seconds.</li>
+        <li><strong>Cloudflare Workers:</strong> Run <code>npx wrangler deploy</code> in your terminal.</li>
+        <li><strong>Vercel:</strong> Import the repo into Vercel for instant serverless hosting.</li>
+        <li><strong>Local Network:</strong> Run <code>npm start</code> on your computer to stream to any device on your Wi-Fi.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    function copyUrl() {
+      const urlText = document.getElementById('addon-url').innerText;
+      navigator.clipboard.writeText(urlText).then(() => {
+        const msg = document.getElementById('copy-msg');
+        msg.style.display = 'block';
+        setTimeout(() => msg.style.display = 'none', 2000);
+      });
+    }
+  </script>
+</body>
+</html>
