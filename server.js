@@ -9,6 +9,7 @@ const {
   findExactTidalMatch
 } = require('./src/tidalCore');
 
+const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
@@ -285,6 +286,9 @@ app.get('/resolve', async (req, res) => {
 // 9. Root / Health Check
 // ---------------------------------------------------------------------------
 app.get('/', (req, res) => {
+  if (req.accepts('html') && !req.accepts('json')) {
+    return res.sendFile(path.join(__dirname, 'index.html'));
+  }
   res.json({
     status: 'online',
     name: MANIFEST.name,
