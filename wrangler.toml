@@ -1,4 +1,4 @@
-name = "eclipse-geolier-tidal"
+name = "vani-music-api"
 main = "worker.js"
 compatibility_date = "2024-04-01"
 
